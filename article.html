@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết Content</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto+Slab:wght@700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #f8f9fa; padding-top: 100px; color: #2d3436; }
+    .navbar-custom {
+      position: fixed; top: 0; left: 0; right: 0; height: 75px;
+      background: #11101c; display: flex; align-items: center;
+      justify-content: space-between; padding: 0 6%; z-index: 1000;
+    }
+    .nav-logo { font-weight: 800; color: #ffcb45; text-decoration: none; font-size: 1.4rem; }
+    .btn-back-nav { color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+    .btn-back-nav:hover { color: #ffcb45; }
+    .hero-img { width: 100%; max-height: 550px; object-fit: cover; border-radius: 20px; margin-bottom: 40px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+    .article-card { background: #fff; padding: 60px; border-radius: 24px; box-shadow: 0 5px 25px rgba(0,0,0,0.03); }
+    .article-title { font-family: 'Roboto Slab', serif; font-size: 2.8rem; font-weight: 700; color: #11101c; margin-bottom: 20px; line-height: 1.2; }
+    .article-content { line-height: 2; font-size: 1.15rem; color: #444; }
+    .article-content img { max-width: 100%; border-radius: 10px; margin: 30px 0; display: block; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar-custom">
+  <a href="index.html" class="nav-logo">P&A CONTENT</a>
+  <a href="index.html" class="btn-back-nav">← QUAY LẠI HỆ THỐNG</a>
+</nav>
+
+<main class="container pb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div id="detailContent"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const DB_NAME = 'PaconSystemDB_Final';
+  const STORE_NAME = 'articles';
+
+  window.onload = () => {
+    const id = new URLSearchParams(window.location.search).get('id');
+    const request = indexedDB.open(DB_NAME, 1);
+    request.onsuccess = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) return;
+      db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).get(Number(id)).onsuccess = (ev) => {
+        const a = ev.target.result;
+        if(!a) return;
+        document.getElementById('detailContent').innerHTML = `
+          <img src="${a.imageUrl}" class="hero-img">
+          <div class="article-card">
+            <span class="badge bg-warning text-dark mb-3 px-3 py-2">${a.date}</span>
+            <h1 class="article-title">${a.title}</h1>
+            <hr class="my-5" style="opacity: 0.1">
+            <div class="article-content">${a.html}</div>
+            <div class="text-center mt-5">
+               <a href="index.html" class="btn btn-dark btn-lg px-5 rounded-pill">VỀ TRANG CHỦ</a>
+            </div>
+          </div>
+        `;
+      };
+    };
+  };
+</script>
+</body>
+</html>

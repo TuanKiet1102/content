@@ -1,0 +1,209 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P&A Content Marketing System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root { --primary-color: #ffcb45; --dark-bg: #11101c; --text-main: #2d3436; }
+    body { font-family: 'Inter', sans-serif; background: #fdfdfd; color: var(--text-main); padding-top: 80px; }
+    h1, h2, h3, .article-title { font-family: 'Roboto Slab', serif; }
+
+    .navbar-custom {
+      position: fixed; top: 0; left: 0; right: 0; height: 75px;
+      background: rgba(17, 16, 28, 0.95); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%; z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .nav-logo { font-weight: 800; color: var(--primary-color); text-decoration: none; font-size: 1.4rem; letter-spacing: 1px; }
+    .nav-links { display: flex; gap: 30px; }
+    .nav-item { color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px; transition: 0.3s; opacity: 0.8; }
+    .nav-item:hover { color: var(--primary-color); opacity: 1; }
+
+    .btn-main {
+      background: linear-gradient(135deg, #ffcb45 0%, #ffab00 100%);
+      color: #11101c; border: none; font-weight: 700; padding: 12px 35px;
+      border-radius: 8px; transition: 0.3s; box-shadow: 0 4px 15px rgba(255, 203, 69, 0.3);
+    }
+    .btn-main:hover { transform: translateY(-2px); background: #ffcb45; }
+
+    .card-box { 
+      background: #fff; border-radius: 16px; border: 1px solid #eee; padding: 30px; 
+      height: 100%; transition: 0.4s; box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    }
+    .card-box:hover { border-color: var(--primary-color); transform: translateY(-5px); }
+
+    .article-row { padding: 100px 0; border-bottom: 1px solid #f5f5f5; align-items: center; }
+    .row-even { flex-direction: row-reverse; }
+    .text-side { padding: 0 80px; }
+    .date-badge { 
+      background: rgba(255, 203, 69, 0.1); color: #b8860b; 
+      padding: 5px 15px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; margin-bottom: 15px; display: inline-block;
+    }
+    .article-title { font-size: 2.2rem; font-weight: 700; color: var(--dark-bg); margin-bottom: 25px; line-height: 1.2; }
+    .preview-excerpt { font-size: 1.05rem; line-height: 1.8; color: #636e72; margin-bottom: 35px; text-align: justify; }
+
+    .btn-readmore { 
+      padding: 12px 30px; border: 2px solid var(--dark-bg); color: var(--dark-bg);
+      font-weight: 700; text-decoration: none; border-radius: 5px; transition: 0.3s; font-size: 0.85rem;
+    }
+    .btn-readmore:hover { background: var(--dark-bg); color: #fff; }
+
+    .img-side img { width: 100%; border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); object-fit: cover; aspect-ratio: 16/9; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar-custom">
+  <a href="index.html" class="nav-logo">P&A CONTENT</a>
+  <div class="nav-links d-none d-md-flex">
+    <a href="index.html" class="nav-item">TRANG CHỦ</a>
+    <a href="#" class="nav-item" onclick="showUpload()">QUẢN LÝ CONTENT</a>
+  </div>
+  <button class="btn btn-sm btn-outline-warning" onclick="showUpload()">NHẬP MỚI</button>
+</nav>
+
+<main class="container">
+  <section id="uploadSection" class="py-5">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">HỆ THỐNG QUẢN TRỊ NỘI DUNG</h2>
+      <p class="text-muted">Hỗ trợ: Docx, PDF | Ảnh: JPG, PNG, WEBP, GIF... (Dữ liệu cũ sẽ được xóa khi nạp mới)</p>
+    </div>
+    <div class="row g-4">
+      <script>
+        for(let i=1; i<=3; i++) {
+          document.write(`
+            <div class="col-md-4">
+              <div class="card-box">
+                <h5 class="fw-bold mb-4" style="color:var(--dark-bg)">Bài viết số 0${i}</h5>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">1. Tài liệu (.docx, .pdf)</label>
+                  <input id="file${i}" type="file" accept=".docx, .pdf" class="form-control" />
+                </div>
+                <div>
+                  <label class="form-label small fw-bold">2. Ảnh bìa bài viết</label>
+                  <input id="img${i}" type="file" accept="image/*" class="form-control" />
+                </div>
+              </div>
+            </div>
+          `);
+        }
+      </script>
+    </div>
+    <div class="text-center mt-5">
+      <button class="btn-main" onclick="submitForm()">CẬP NHẬT DỮ LIỆU NGAY</button>
+    </div>
+  </section>
+
+  <section id="homeSection" class="d-none">
+    <div id="articlesContainer"></div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.21/mammoth.browser.min.js"></script>
+<script>
+  const DB_NAME = 'PaconSystemDB_Final';
+  const STORE_NAME = 'articles';
+
+  async function openDB() {
+    return new Promise((resolve) => {
+      const request = indexedDB.open(DB_NAME, 1);
+      request.onupgradeneeded = (e) => e.target.result.createObjectStore(STORE_NAME, { keyPath: 'id' });
+      request.onsuccess = (e) => resolve(e.target.result);
+    });
+  }
+
+  // Hàm xóa sạch database
+  async function clearDatabase() {
+    return new Promise((resolve) => {
+      const request = indexedDB.deleteDatabase(DB_NAME);
+      request.onsuccess = () => resolve();
+      request.onerror = () => resolve(); 
+    });
+  }
+
+  async function submitForm() {
+    const articles = [];
+    const timeStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    
+    try {
+      for(let i=1; i<=3; i++) {
+        const f = document.getElementById(`file${i}`).files[0];
+        const img = document.getElementById(`img${i}`).files[0];
+        
+        if(f && img) {
+          const imgData = await new Promise(res => { const r = new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(img); });
+          let contentHtml = "";
+
+          if (f.name.toLowerCase().endsWith('.docx')) {
+            const buf = await f.arrayBuffer();
+            const res = await mammoth.convertToHtml({arrayBuffer: buf});
+            contentHtml = res.value;
+          } else if (f.name.toLowerCase().endsWith('.pdf')) {
+            contentHtml = `<div class="alert alert-info">Nội dung đính kèm file PDF: <b>${f.name}</b>. Hệ thống đang hiển thị chế độ xem trước văn bản tốt nhất cho định dạng Word.</div>`;
+          }
+
+          articles.push({
+            id: i,
+            title: f.name.split('.').slice(0, -1).join('.').toUpperCase(),
+            excerpt: contentHtml.replace(/<[^>]+>/g, ' ').substring(0, 220) + "...",
+            imageUrl: imgData,
+            html: contentHtml,
+            date: timeStr
+          });
+        }
+      }
+
+      if(articles.length === 0) throw new Error("Vui lòng nhập ít nhất 1 bài viết!");
+
+      // TỰ ĐỘNG LÀM MỚI DATABASE
+      await clearDatabase();
+      
+      const db = await openDB();
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const store = tx.objectStore(STORE_NAME);
+      articles.forEach(a => store.put(a));
+      tx.oncomplete = () => location.reload();
+      
+    } catch(e) { alert(e.message); }
+  }
+
+  function renderArticles(data) {
+    const container = document.getElementById('articlesContainer');
+    container.innerHTML = data.map((a, i) => `
+      <div class="row article-row ${i % 2 !== 0 ? 'row-even' : ''} g-0">
+        <div class="col-md-6 text-side">
+          <span class="date-badge">${a.date}</span>
+          <h2 class="article-title">${a.title}</h2>
+          <p class="preview-excerpt">${a.excerpt}</p>
+          <a class="btn-readmore" href="article.html?id=${a.id}">KHÁM PHÁ CHI TIẾT</a>
+        </div>
+        <div class="col-md-6 img-side text-center">
+          <a href="article.html?id=${a.id}"><img src="${a.imageUrl}"></a>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function showUpload() {
+    document.getElementById('uploadSection').classList.remove('d-none');
+    document.getElementById('homeSection').classList.add('d-none');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  window.onload = async () => {
+    const db = await openDB();
+    db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).getAll().onsuccess = (e) => {
+      const results = e.target.result;
+      if(results.length > 0) {
+        renderArticles(results);
+        document.getElementById('uploadSection').classList.add('d-none');
+        document.getElementById('homeSection').classList.remove('d-none');
+      }
+    };
+  };
+</script>
+</body>
+</html>
